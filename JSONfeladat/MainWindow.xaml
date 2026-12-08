@@ -32,9 +32,9 @@
 
             <Button Margin="5" Content="Új diák hozzáadása" Click="hozzaadas"/>
             <Button Margin="5" Content="Törlés" Click="torles"/>
-            <Button Margin="5" Content="Módosítás" Click="modositas"/>
+            <Button Margin="5" Content="Módosítás" />
 
         </StackPanel>
-        <DataGrid x:Name="dg" Grid.Column="1"/>
+        <DataGrid x:Name="dg" Grid.Column="1" SelectionChanged="betoltes"/>
     </Grid>
 </Window>

@@ -109,9 +109,40 @@ namespace JSONfeladat
                 jsonkiiras(diakok);
             }
         }
+        private void betoltes(object sender, SelectionChangedEventArgs e)
+        {
+            if (dg.SelectedItem is Diak)
+            {
+                Diak diak = (Diak)dg.SelectedItem;
+                kernev.Text = diak.név.keresztnév;
+                veznev.Text = diak.név.vezetéknév;
+                telszam.Text = diak.telefonszám;
+                email.Text = diak.emailcím;
+                zsebpenz.Text = diak.zsebpénz.ToString();
+                if (diak.telefonTípus.ToLower() == "android")
+                {
+                    telefontipus.SelectedIndex = 0;
+                }
+                else if (diak.telefonTípus.ToLower() == "ios" || diak.telefonTípus.ToLower() == "iphone")
+                {
+                    telefontipus.SelectedIndex = 1;
+                }
+                else
+                {
+                    telefontipus.SelectedIndex = 2;
+                }
+            }
+        }
         private void modositas(object sender, RoutedEventArgs e)
         {
-
+            torles(sender, e);
+            hozzaadas(sender, e);
+            kernev.Text = "";
+            veznev.Text = "";
+            telszam.Text = "";
+            email.Text = "";
+            zsebpenz.Text = "";
+            telefontipus.SelectedIndex = -1;
         }
     }
 }
