@@ -68,6 +68,16 @@ namespace JSONfeladat
             diakok = JsonSerializer.Deserialize<List<Diak>>(jsonfile);
             dg.ItemsSource = diakok;
         }
+        private void jsonkiiras(List<Diak> lista)
+        {
+            var options = new JsonSerializerOptions
+            {
+                WriteIndented = true,
+                Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+            };
+            string fileba = JsonSerializer.Serialize<List<Diak>>(lista, options);
+            File.WriteAllText("diakok.json", fileba);
+        }
 
         private void hozzaadas(object sender, RoutedEventArgs e)
         {
@@ -89,6 +99,19 @@ namespace JSONfeladat
             {
                 MessageBox.Show(ex.Message, "Hiba", MessageBoxButton.OK, MessageBoxImage.Error);
             }
+        }
+        private void torles(object sender, RoutedEventArgs e)
+        {
+            if (dg.SelectedItem is Diak)
+            {
+                diakok.Remove((Diak)dg.SelectedItem);
+                dg.Items.Refresh();
+                jsonkiiras(diakok);
+            }
+        }
+        private void modositas(object sender, RoutedEventArgs e)
+        {
+
         }
     }
 }

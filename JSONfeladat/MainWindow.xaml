@@ -30,7 +30,9 @@
                 <ComboBoxItem Content="Egyéb"/>
             </ComboBox>
 
-            <Button Content="Hozzáadás" Click="hozzaadas"/>
+            <Button Margin="5" Content="Új diák hozzáadása" Click="hozzaadas"/>
+            <Button Margin="5" Content="Törlés" Click="torles"/>
+            <Button Margin="5" Content="Módosítás" Click="modositas"/>
 
         </StackPanel>
         <DataGrid x:Name="dg" Grid.Column="1"/>
