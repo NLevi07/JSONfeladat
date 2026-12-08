@@ -1,5 +1,6 @@
 ﻿using System.IO;
 using System.Text;
+using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
@@ -76,10 +77,17 @@ namespace JSONfeladat
                 Diak ujdiak = new Diak(nev, telszam.Text, email.Text, int.Parse(zsebpenz.Text), telefontipus.Text);
                 diakok.Add(ujdiak);
                 dg.Items.Refresh();
+                var options = new JsonSerializerOptions
+                {
+                    WriteIndented = true,
+                    Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+                };
+                string fajlba = JsonSerializer.Serialize<List<Diak>>(diakok, options);
+                File.WriteAllText("diakok.json", fajlba);
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message);
+                MessageBox.Show(ex.Message, "Hiba", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
     }
