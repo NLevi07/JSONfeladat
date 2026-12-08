@@ -8,12 +8,31 @@
         Title="Diákok" Height="450" Width="800">
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="200" />
-            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
         <StackPanel Grid.Column="0">
-            <Button Content="JSON file feldolgozása" Margin="5" Click="feldolgozas" ></Button>
+            <Button Content="JSON Fájl Feldolgozása" Click="feldolgozas"/>
+            <Label Content="Vezetéknév:"/>
+            <TextBox Margin="5" x:Name="veznev"/>
+            <Label Content="Keresztnév:"/>
+            <TextBox Margin="5" x:Name="kernev"/>
+            <Label Content="Telefonszám:"/>
+            <TextBox Margin="5" x:Name="telszam"/>
+            <Label Content="Email:"/>
+            <TextBox Margin="5" x:Name="email"/>
+            <Label Content="Zsebpénz:"/>
+            <TextBox Margin="5" x:Name="zsebpenz"/>
+            <Label Content="Telefon típus:"/>
+            <ComboBox x:Name="telefontipus" Margin="5">
+                <ComboBoxItem IsSelected="True" Content="Android"/>
+                <ComboBoxItem Content="Iphone"/>
+                <ComboBoxItem Content="Egyéb"/>
+            </ComboBox>
+
+            <Button Content="Hozzáadás" Click="hozzaadas"/>
+
         </StackPanel>
-        <DataGrid Grid.Column="1"></DataGrid>
+        <DataGrid x:Name="dg" Grid.Column="1"/>
     </Grid>
 </Window>

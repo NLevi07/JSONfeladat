@@ -54,6 +54,7 @@ namespace JSONfeladat
 
     public partial class MainWindow : Window
     {
+        List<Diak> diakok = new List<Diak>();
         public MainWindow()
         {
             InitializeComponent();
@@ -62,8 +63,24 @@ namespace JSONfeladat
         private void feldolgozas(object sender, RoutedEventArgs e)
         {
             string jsonfile = File.ReadAllText("diakok.json");
-            //MessageBox.Show(jsonfile);
-            List<Diak> diakok = JsonSerializer.Deserialize<List<Diak>>(jsonfile);
+            MessageBox.Show(jsonfile);
+            diakok = JsonSerializer.Deserialize<List<Diak>>(jsonfile);
+            dg.ItemsSource = diakok;
+        }
+
+        private void hozzaadas(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                Nev nev = new Nev(kernev.Text, veznev.Text);
+                Diak ujdiak = new Diak(nev, telszam.Text, email.Text, int.Parse(zsebpenz.Text), telefontipus.Text);
+                diakok.Add(ujdiak);
+                dg.Items.Refresh();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
     }
 }
